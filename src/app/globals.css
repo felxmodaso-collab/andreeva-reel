@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    height: 100%;
+  }
+  ::selection { background-color: #C42420; color: #F4EFE6; }
+}
+
+@layer utilities {
+  .reel-scroll {
+    scroll-snap-type: y mandatory;
+    overflow-y: auto;
+    height: 100dvh;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+  .reel-scroll::-webkit-scrollbar { display: none; }
+  .reel-scroll { scrollbar-width: none; }
+  .slide {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    height: 100dvh;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
